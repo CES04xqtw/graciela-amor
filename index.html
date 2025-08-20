@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🥰🩵Para mi hermosa enamorada Graciela 💖🥰</title>
+  <style>
+    body {
+       margin: 0;
+       padding: 0;
+       font-family: 'Poppins', sans-serif;
+       background-image:
+         linear-gradient(rgba(255, 105, 135, 0.35), rgba(252, 213, 207, 0.35)),
+         url("graciela.jpeg"); /* ← tu foto principal */
+       background-position: center;
+       background-size: cover;
+       background-repeat: no-repeat;
+       background-attachment: fixed;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       height: 100vh;
+       overflow: hidden;
+    }
+
+    .hidden { display: none; }
+
+    .login {
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+
+    .login h2 { color:#ff4f81; margin-bottom: 15px; }
+    .login input {
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      width: 85%;
+      font-size: 1rem;
+    }
+    .login button {
+      margin-top: 10px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff4f81, #ff9a9e);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .login button:hover { transform: scale(1.05); }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 25px;
+      padding: 35px 25px;
+      max-width: 750px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+      position: relative;
+      animation: fadeIn 2s ease;
+      overflow-y: auto;
+      max-height: 95vh;
+    }
+
+    /* 🌸 Marca de agua */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 90%;
+      height: 90%;
+      background: url("relieve.jpg") center/contain no-repeat; /* ← tu foto */
+      opacity: 0.3; /* un poco más clara */
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      pointer-events: none;
+      border-radius: 20px;
+    }
+    .card * {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #ff4f81;
+      margin-bottom: 15px;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #444;
+      line-height: 1.6;
+      animation: slideUp 2s ease;
+    }
+
+    #contador {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #ff4f81;
+    }
+
+    /* Animaciones */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Corazones flotando */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: floatUp 6s linear;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+    }
+
+    button.main-btn {
+      margin-top: 25px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #ff4f81, #ff9a9e);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+    button.main-btn:hover { transform: scale(1.1); }
+
+    /* 🌸 Galería */
+    .galeria {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .galeria img {
+      width: 30%;
+      max-width: 180px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .galeria img:hover {
+      transform: scale(1.1);
+    }
+
+    /* 🌸 Flores cayendo */
+    .flower {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall 6s linear forwards;
+      z-index: 0;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* 💕 Iniciales flotando */
+    .initial {
+      position: fixed;
+      bottom: 0;
+      font-size: 28px;
+      animation: floatInitial 7s linear forwards;
+      opacity: 0.9;
+      z-index: 0;
+    }
+    @keyframes floatInitial {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    /* 📱 Responsivo */
+    @media(max-width: 600px){
+      h1 { font-size: 1.7rem; }
+      p { font-size: 1rem; }
+      .card { padding: 20px; }
+      .galeria img { width: 45%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div class="login" id="loginBox">
+    <h2>💖 Inicia sesión 🥰</h2>
+    <input type="text" id="usuario" placeholder="Usuario"><br>
+    <input type="password" id="clave" placeholder="Contraseña"><br>
+    <button onclick="iniciarSesion()">Entrar</button>
+  </div>
+
+  <!-- CARTA -->
+  <div class="card hidden" id="cartaBox">
+    <h1>🥰💌 MI HERMOSA MUJER GRACIELA 💌🥰</h1>
+    <p>
+      Amor mío, mi querida enamorada 🥰. No sé cómo explicarte lo que siento cada vez
+      que pienso en ti, porque las palabras se quedan pequeñas frente
+      a lo que me pasa en el corazón 💖. Desde que llegaste a mi vida todo
+      tiene un brillo distinto, incluso los días más simples se vuelven
+      especiales solo por saber que estás a mi lado 🌸🥰✨.<br><br>
+      Quiero que sepas que eres lo más bonito que
+      me ha pasado, que me haces sonreír con solo recordarte 
+      y que me siento afortunado de tenerte 🥰. No necesito nada 
+      más que tu compañía, tu risa y tu mirada, porque contigo encuentro paz y alegría 💕.<br><br>
+      Te prometo que cada día voy a esforzarme 
+      para hacerte feliz, para cuidarte, apoyarte y amarte como mereces. 
+      Gracias por existir y por dejarme ser parte de tu vida 💞,<br><br>
+      <strong>Tu enamorado César 💕🥰</strong>
+    </p>
+
+    <!-- 🌸 Galería de fotos -->
+    <div class="galeria">
+      <img src="foto1.jpeg" alt="Foto 1">
+      <img src="foto2.jpeg" alt="Foto 2">
+      <img src="foto3.jpeg" alt="Foto 3">
+    </div>
+
+    <div id="contador"></div>
+    <button class="main-btn" onclick="lanzarCorazones()">Enviar Corazones 🥰💕</button>
+  </div>
+
+  <!-- 🎵 Música de fondo -->
+  <audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <script>
+    const musica = document.getElementById("musica");
+    const fechaInicio = new Date("2025-03-09T00:00:00");
+
+    function iniciarSesion(){
+      const user = document.getElementById('usuario').value.trim();
+      const pass = document.getElementById('clave').value.trim();
+      if(user.toLowerCase() === "capibara" && pass === "09032025"){
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('cartaBox').classList.remove('hidden');
+        actualizarContador();
+        setInterval(actualizarContador,1000);
+
+        musica.play().catch(e => console.log("Autoplay bloqueado:", e));
+
+        // ✨ Brillo al mostrar carta
+        document.getElementById('cartaBox').style.boxShadow = "0 0 30px #ff9a9e, 0 0 60px #ff4f81";
+        setTimeout(()=> document.getElementById('cartaBox').style.boxShadow="", 2000);
+
+        // Iniciar lluvia de flores e iniciales
+        setInterval(lanzarFlores, 2000);
+        setInterval(lanzarIniciales, 5000);
+      } else {
+        alert("Usuario o clave incorrecta. Pista: Usuario = 'capibara' 🥰💞");
+      }
+    }
+
+    function actualizarContador(){
+      const ahora = new Date();
+      let anos = ahora.getFullYear() - fechaInicio.getFullYear();
+      let meses = ahora.getMonth() - fechaInicio.getMonth();
+      let dias = ahora.getDate() - fechaInicio.getDate();
+
+      if(dias < 0){
+        meses -= 1;
+        const ultimoMes = new Date(ahora.getFullYear(), ahora.getMonth(), 0);
+        dias += ultimoMes.getDate();
+      }
+      if(meses < 0){
+        anos -= 1;
+        meses += 12;
+      }
+
+      let texto = "Llevamos juntos: ";
+      if(anos > 0) texto += `${anos} año${anos>1?"s":""}, `;
+      texto += `${meses} mes${meses!==1?"es":""} y ${dias} día${dias!==1?"s":""} 💞🥰`;
+
+      document.getElementById('contador').textContent = texto;
+    }
+
+    function lanzarCorazones(){
+      const colores = ["#ff4f81","#ff9a9e","#ff6f91","#fc6076","#ffb6c1"];
+      for(let i=0;i<15;i++){
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤";
+        document.body.appendChild(heart);
+        heart.style.left=Math.random()*window.innerWidth+"px";
+        heart.style.bottom="0px";
+        heart.style.fontSize=(Math.random()*20+15)+"px";
+        heart.style.color=colores[Math.floor(Math.random()*colores.length)];
+        heart.style.animationDuration=(Math.random()*3+3)+"s";
+        setTimeout(()=>heart.remove(),6000);
+      }
+    }
+
+    // 🌸 Función para lanzar flores
+    function lanzarFlores(){
+      const flores = ["🌸","🌹"];
+      let flor=document.createElement("div");
+      flor.className="flower";
+      flor.innerHTML=flores[Math.floor(Math.random()*flores.length)];
+      flor.style.left=Math.random()*window.innerWidth+"px";
+      flor.style.fontSize=(Math.random()*40+40)+"px";
+      document.body.appendChild(flor);
+      setTimeout(()=>flor.remove(),6000);
+    }
+
+    // 💕 Función para lanzar iniciales
+    function lanzarIniciales(){
+      const iniciales = ["C ❤️ G"];
+      let ini=document.createElement("div");
+      ini.className="initial";
+      ini.innerHTML=iniciales[0];
+      ini.style.left=Math.random()*window.innerWidth+"px";
+      document.body.appendChild(ini);
+      setTimeout(()=>ini.remove(),7000);
+    }
+
+    setInterval(lanzarCorazones, 6000);
+  </script>
+</body>
+</html>
